@@ -1,8 +1,8 @@
-﻿import css from './NoteForm.module.css';
-('use client');
+﻿'use client';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createNote } from '@/lib/api';
+import css from './NoteForm.module.css';
 export default function NoteForm() {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -25,29 +25,10 @@ export default function NoteForm() {
         mutation.mutate({ title, content, tag });
       }}
     >
-      <input
-        className={css.input}
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder="Title"
-        required
-      />
-      <textarea
-        className={css.textarea}
-        value={content}
-        onChange={(e) => setContent(e.target.value)}
-        placeholder="Content"
-        required
-      />
-      <input
-        className={css.input}
-        value={tag}
-        onChange={(e) => setTag(e.target.value)}
-        placeholder="Tag"
-      />
-      <button className={css.button} type="submit">
-        Create
-      </button>
+      <input className={css.input} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" required />
+      <textarea className={css.textarea} value={content} onChange={(e) => setContent(e.target.value)} placeholder="Content" required />
+      <input className={css.input} value={tag} onChange={(e) => setTag(e.target.value)} placeholder="Tag" />
+      <button className={css.button} type="submit">Create</button>
     </form>
   );
 }

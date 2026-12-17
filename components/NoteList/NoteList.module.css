@@ -1,0 +1,19 @@
+﻿.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.item {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+.item h3 {
+  margin: 0 0 8px;
+}
+.item button {
+  margin-left: 8px;
+}
